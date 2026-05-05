@@ -20,7 +20,7 @@ This project models Istanbul's emergency communication network as a directed flo
 
 The goal is to identify capacity gaps so that planners can prioritize mobile base station deployment, backup satellite links, and hospital communication hardening before a disaster strikes.
 
-> **Disclaimer:** This is a decision-support prototype. Telecom link capacities, routing topology, and demand values are synthetic or proxy-based, as no publicly available data exists for Istanbul's emergency telecom infrastructure. District risk parameters (building stock vulnerability, soil amplification risk) are grounded in published AFAD, KOERI, and IBB data.
+Telecom link capacities, routing topology, and demand values are synthetic or proxy-based, as no publicly available data exists for Istanbul's emergency telecom infrastructure. District risk parameters (building stock vulnerability, soil amplification risk) are grounded in published AFAD, KOERI, and IBB data.
 
 ---
 

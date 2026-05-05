@@ -76,23 +76,23 @@ Bottleneck Analysis - Damaged Network
 Target: Avcilar_Emergency_Node
 Minimum cut value: 95
 Cut edges:
-  Mobile_Command_Unit -> Avcilar_Emergency_Node, capacity=35
   European_Backbone_Hub -> Avcilar_Emergency_Node, capacity=35
   Backup_Satellite_Link -> Avcilar_Emergency_Node, capacity=25
+  Mobile_Command_Unit -> Avcilar_Emergency_Node, capacity=35
 
 Target: Kucukcekmece_Emergency_Node
 Minimum cut value: 100
 Cut edges:
-  Mobile_Command_Unit -> Kucukcekmece_Emergency_Node, capacity=35
   European_Backbone_Hub -> Kucukcekmece_Emergency_Node, capacity=40
   Backup_Satellite_Link -> Kucukcekmece_Emergency_Node, capacity=25
+  Mobile_Command_Unit -> Kucukcekmece_Emergency_Node, capacity=35
 
 Target: Zeytinburnu_Emergency_Node
 Minimum cut value: 85
 Cut edges:
-  Mobile_Command_Unit -> Zeytinburnu_Emergency_Node, capacity=30
   European_Backbone_Hub -> Zeytinburnu_Emergency_Node, capacity=35
   Backup_Satellite_Link -> Zeytinburnu_Emergency_Node, capacity=20
+  Mobile_Command_Unit -> Zeytinburnu_Emergency_Node, capacity=30
 
 Target: Beylikduzu_Emergency_Node
 Minimum cut value: 75
@@ -102,14 +102,14 @@ Cut edges:
 Target: Esenyurt_Emergency_Node
 Minimum cut value: 80
 Cut edges:
-  Mobile_Command_Unit -> Esenyurt_Emergency_Node, capacity=35
   European_Backbone_Hub -> Esenyurt_Emergency_Node, capacity=45
+  Mobile_Command_Unit -> Esenyurt_Emergency_Node, capacity=35
 
 Target: Fatih_Emergency_Node
 Minimum cut value: 75
 Cut edges:
-  Mobile_Command_Unit -> Fatih_Emergency_Node, capacity=30
   European_Backbone_Hub -> Fatih_Emergency_Node, capacity=45
+  Mobile_Command_Unit -> Fatih_Emergency_Node, capacity=30
 
 Target: Maltepe_Emergency_Node
 Minimum cut value: 40
