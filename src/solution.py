@@ -172,21 +172,46 @@ node_colors_map = {
     "Istanbul_AFAD": "orange", "Istanbul_112_Call_Center": "orange",
     "European_Backbone_Hub": "steelblue", "Anatolian_Backbone_Hub": "steelblue",
     "Mobile_Command_Unit": "mediumpurple", "Backup_Satellite_Link": "mediumpurple",
+    # European-side district nodes
+    "Avcilar_Emergency_Node": "lightcoral",
+    "Kucukcekmece_Emergency_Node": "lightcoral",
+    "Zeytinburnu_Emergency_Node": "lightcoral",
+    "Beylikduzu_Emergency_Node": "lightcoral",
+    "Esenyurt_Emergency_Node": "lightcoral",
+    "Fatih_Emergency_Node": "lightcoral",
+    # Anatolian-side district nodes
+    "Maltepe_Emergency_Node": "lightsalmon",
+    "Kartal_Emergency_Node": "lightsalmon",
+    "Pendik_Emergency_Node": "lightsalmon",
+    "Tuzla_Emergency_Node": "lightsalmon",
     "Search_and_Rescue_Field_Team": "limegreen",
 }
 key_nodes = list(node_colors_map.keys())
 fixed_pos = {
     "IBB_AKOM": (0, 0),
-    "Istanbul_AFAD": (-2, -1.5), "Istanbul_112_Call_Center": (2, -1.5),
-    "European_Backbone_Hub": (-3.5, -3.5), "Anatolian_Backbone_Hub": (3.5, -3.5),
-    "Mobile_Command_Unit": (0, -3.5), "Backup_Satellite_Link": (0, -1.5),
-    "Search_and_Rescue_Field_Team": (0, -5.5),
+    "Istanbul_AFAD": (-2, -1.5), "Backup_Satellite_Link": (0, -1.5), "Istanbul_112_Call_Center": (2, -1.5),
+    "European_Backbone_Hub": (-4, -3.5), "Mobile_Command_Unit": (0, -3.5), "Anatolian_Backbone_Hub": (4, -3.5),
+    # European-side districts (y = -6)
+    "Avcilar_Emergency_Node":      (-8,   -6),
+    "Kucukcekmece_Emergency_Node": (-6.5, -6),
+    "Zeytinburnu_Emergency_Node":  (-5,   -6),
+    "Beylikduzu_Emergency_Node":   (-3.5, -6),
+    "Esenyurt_Emergency_Node":     (-2,   -6),
+    "Fatih_Emergency_Node":        (-0.5, -6),
+    # Anatolian-side districts (y = -6)
+    "Maltepe_Emergency_Node": (1.5, -6),
+    "Kartal_Emergency_Node":  (3,   -6),
+    "Pendik_Emergency_Node":  (4.5, -6),
+    "Tuzla_Emergency_Node":   (6,   -6),
+    "Search_and_Rescue_Field_Team": (0, -8),
 }
 legend_patches = [
     mpatches.Patch(color="gold",         label="IBB AKOM (Source)"),
     mpatches.Patch(color="orange",       label="Coordination (AFAD, 112)"),
     mpatches.Patch(color="steelblue",    label="Backbone Hubs"),
     mpatches.Patch(color="mediumpurple", label="Support Nodes"),
+    mpatches.Patch(color="lightcoral",   label="European District Nodes"),
+    mpatches.Patch(color="lightsalmon",  label="Anatolian District Nodes"),
     mpatches.Patch(color="limegreen",    label="Field Team (Sink)"),
 ]
 
@@ -197,7 +222,7 @@ def draw_network(graph, path, title):
     edge_labels = {(u, v): graph[u][v]["capacity"] for u, v in G_sub.edges()}
     normal = [(u, v) for u, v in G_sub.edges() if graph[u][v].get("status") != "damaged"]
     damaged_edges = [(u, v) for u, v in G_sub.edges() if graph[u][v].get("status") == "damaged"]
-    fig, ax = plt.subplots(figsize=(14, 9))
+    fig, ax = plt.subplots(figsize=(22, 12))
     nx.draw_networkx_nodes(G_sub, fixed_pos, node_color=node_color_list, node_size=2000, ax=ax)
     nx.draw_networkx_labels(G_sub, fixed_pos, labels=labels, font_size=7, ax=ax)
     nx.draw_networkx_edges(G_sub, fixed_pos, edgelist=normal, arrows=True, arrowsize=20,
@@ -209,7 +234,7 @@ def draw_network(graph, path, title):
     ax.set_title(title, fontsize=12)
     ax.axis("off")
     plt.tight_layout()
-    plt.savefig(path, dpi=150)
+    plt.savefig(path, dpi=150, facecolor="white")
     plt.close()
 
 draw_network(G, RESULTS_DIR / "network_visualization.png",
